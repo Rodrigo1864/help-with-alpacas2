@@ -1,0 +1,73 @@
+index.html<!DOCTYPE html>
+
+
+<label for="descripcion">Descripción del problema:</label>
+<textarea id="descripcion" name="descripcion" rows="4" required></textarea>
+
+
+<button type="submit">🚀 Enviar denuncia</button>
+</form>
+</section>
+
+
+<section id="chat" class="card">
+<h2>💬 Chat IA de Soporte</h2>
+<div class="chat-box" id="chatBox">
+<p><em>Bienvenido al chat de soporte IA. Escribe tu duda abajo.</em></p>
+</div>
+<div class="chat-input">
+<input type="text" id="userInput" placeholder="Escribe tu mensaje...">
+<button onclick="sendMessage()">Enviar</button>
+</div>
+</section>
+
+
+<section id="info" class="card">
+<h2>ℹ️ Sobre Nosotros</h2>
+<p><strong>Help With Alpacas</strong> es una iniciativa para garantizar la calidad de los alimentos entregados por el proyecto <strong>Wasi Mikuna</strong>. Aquí puedes reportar cualquier irregularidad y recibir ayuda inmediata a través de un chat con inteligencia artificial.</p>
+<img src="https://cdn.pixabay.com/photo/2018/01/15/07/51/alpaca-3084639_1280.jpg" alt="Alpacas en grupo" style="max-width:100%; border-radius:8px; margin-top:15px;">
+</section>
+</div>
+
+
+<script>
+async function sendMessage() {
+const input = document.getElementById("userInput");
+const chatBox = document.getElementById("chatBox");
+const userText = input.value.trim();
+
+
+if (userText !== "") {
+const userMessage = document.createElement("p");
+userMessage.textContent = "Tú: " + userText;
+chatBox.appendChild(userMessage);
+
+
+// Respuesta básica de ejemplo
+let respuesta = "No entendí tu consulta. ¿Podrías reformularla?";
+
+
+if (userText.toLowerCase().includes("hola")) {
+respuesta = "¡Hola! ¿En qué puedo ayudarte hoy?";
+} else if (userText.toLowerCase().includes("denuncia")) {
+respuesta = "Puedes hacer tu denuncia en el formulario de la sección 'Denuncias'.";
+} else if (userText.toLowerCase().includes("producto")) {
+respuesta = "Por favor, indícanos qué producto presenta el problema.";
+} else if (userText.toLowerCase().includes("gracias")) {
+respuesta = "¡De nada! Estamos aquí para ayudarte.";
+}
+
+
+const aiMessage = document.createElement("p");
+aiMessage.style.color = "green";
+aiMessage.textContent = "IA: " + respuesta;
+chatBox.appendChild(aiMessage);
+
+
+chatBox.scrollTop = chatBox.scrollHeight;
+input.value = "";
+}
+}
+</script>
+</body>
+</html>
